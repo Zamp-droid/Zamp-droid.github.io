@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços Digitais Profissionais - Seu Nome</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .header-content h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .header-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .service-card p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-features li {
+            padding: 0.3rem 0;
+            color: #555;
+        }
+
+        .service-features li:before {
+            content: "✓ ";
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        /* About Section */
+        .about {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-methods {
+            list-style: none;
+        }
+
+        .contact-methods li {
+            padding: 1rem 0;
+            font-size: 1.1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-methods li:before {
+            content: "📧 ";
+            margin-right: 10px;
+        }
+
+        .contact-methods li:nth-child(2):before {
+            content: "📱 ";
+        }
+
+        .contact-methods li:nth-child(3):before {
+            content: "⏰ ";
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #20c156;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Serviços Digitais Profissionais</h1>
+                <p>Transformo suas ideias em resultados | Entrega rápida e qualidade garantida</p>
+                <a href="#contact" class="cta-button">Solicitar Orçamento Grátis</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Meus Serviços</h2>
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <div class="service-icon">📝</div>
+                    <h3>Criação de Apresentações</h3>
+                    <p>Apresentações profissionais que impressionam e convertem</p>
+                    <div class="price">A partir de R$ 50</div>
+                    <ul class="service-features">
+                        <li>Design profissional</li>
+                        <li>Até 20 slides</li>
+                        <li>Entrega em 24h</li>
+                        <li>Revisões incluídas</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📄</div>
+                    <h3>Formatação de Documentos</h3>
+                    <p>Deixe seus documentos com aparência profissional</p>
+                    <div class="price">A partir de R$ 30</div>
+                    <ul class="service-features">
+                        <li>Formatação ABNT</li>
+                        <li>Relatórios e TCC</li>
+                        <li>Manuais e e-books</li>
+                        <li>Entrega rápida</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3>Pesquisa de Mercado</h3>
+                    <p>Informações estratégicas para seu negócio</p>
+                    <div class="price">A partir de R$ 80</div>
+                    <ul class="service-features">
+                        <li>Análise de concorrência</li>
+                        <li>Relatórios detalhados</li>
+                        <li>Dados atualizados</li>
+                        <li>Insights valiosos</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>Assistente Virtual</h3>
+                    <p>Apoio administrativo para otimizar seu tempo</p>
+                    <div class="price">A partir de R$ 25/hora</div>
+                    <ul class="service-features">
+                        <li>Organização de agenda</li>
+                        <li>Atendimento ao cliente</li>
+                        <li>Gestão de e-mails</li>
+                        <li>Suporte administrativo</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎵</div>
+                    <h3>Transcrição de Áudios</h3>
+                    <p>Converto seus áudios em texto com precisão</p>
+                    <div class="price">A partir de R$ 3/min</div>
+                    <ul class="service-features">
+                        <li>Alta precisão</li>
+                        <li>Formatação incluída</li>
+                        <li>Entrega rápida</li>
+                        <li>Revisão gratuita</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Gestão de Redes Sociais</h3>
+                    <p>Cresça nas redes sociais com conteúdo de qualidade</p>
+                    <div class="price">A partir de R$ 200/mês</div>
+                    <ul class="service-features">
+                        <li>Criação de conteúdo</li>
+                        <li>Agendamento de posts</li>
+                        <li>Análise de resultados</li>
+                        <li>Estratégia personalizada</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Por que escolher meus serviços?</h2>
+                    <p>Ofereço soluções digitais de alta qualidade com foco em resultados. Minha missão é ajudar você a economizar tempo e alcançar seus objetivos profissionais.</p>
+                    <p>Com experiência em diversas áreas e comprometimento com prazos, garanto um trabalho que supera expectativas.</p>
+                    <p><strong>Diferenciais:</strong> Atendimento personalizado, preços justos, entrega no prazo e revisões incluídas.</p>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">150+</div>
+                        <div class="stat-label">Projetos Entregues</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfação dos Clientes</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24h</div>
+                        <div class="stat-label">Tempo Médio de Entrega</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Vamos Trabalhar Juntos?</h2>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form action="mailto:seuemail@gmail.com" method="post" enctype="text/plain">
+                        <div class="form-group">
+                            <label for="name">Seu Nome:</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Seu E-mail:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Serviço Desejado:</label>
+                            <select id="service" name="service" required>
+                                <option value="">Selecione um serviço</option>
+                                <option value="apresentacoes">Criação de Apresentações</option>
+                                <option value="formatacao">Formatação de Documentos</option>
+                                <option value="pesquisa">Pesquisa de Mercado</option>
+                                <option value="assistente">Assistente Virtual</option>
+                                <option value="transcricao">Transcrição de Áudios</option>
+                                <option value="redes-sociais">Gestão de Redes Sociais</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Descreva seu projeto:</label>
+                            <textarea id="message" name="message" placeholder="Conte-me mais sobre o que você precisa..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Enviar Solicitação</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Contato Direto</h3>
+                    <ul class="contact-methods">
+                        <li>seuemail@gmail.com</li>
+                        <li>(11) 99999-9999</li>
+                        <li>Disponível: Segunda a Sexta, 8h às 18h</li>
+                    </ul>
+                    <p style="margin-top: 2rem; font-size: 1.1rem;">
+                        <strong>Resposta garantida em até 2 horas!</strong><br>
+                        Orçamentos gratuitos e sem compromisso.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Serviços Digitais Profissionais. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20um%20orçamento" class="whatsapp-float" target="_blank">
+        💬
+    </a>
+
+    <script>
+        // Smooth scrolling para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animação ao scrollar
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.service-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const cardVisible = 150;
+                
+                if (cardTop < window.innerHeight - cardVisible) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
